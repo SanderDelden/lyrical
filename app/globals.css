@@ -372,6 +372,39 @@ h1 {
 }
 
 .status,
+/* Plain lyrics scroll with the page: the Tesla browser cannot touch-scroll
+   an inner element. The track details stay in view beside them. */
+.scrolls {
+  height: auto;
+  min-height: 100vh;
+  /* Hidden overflow would stop the sticky track details below from sticking. */
+  overflow: visible;
+}
+
+.scrolls .now-playing {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+}
+
+.scrolls .controls {
+  position: fixed;
+}
+
+.scrolls .lyrics {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.scrolls .plain {
+  height: auto;
+  padding-top: 2.5rem;
+  padding-bottom: 6rem;
+  overflow: visible;
+}
+
 .loading {
   display: flex;
   align-items: center;
@@ -470,6 +503,20 @@ h1 {
   .controls {
     left: 1.5rem;
     bottom: 1rem;
+  }
+
+  /* The strip scrolls away with the lyrics, and the controls sit below them. */
+  .scrolls .now-playing {
+    position: static;
+    height: auto;
+  }
+
+  .scrolls .controls {
+    position: absolute;
+  }
+
+  .scrolls .plain {
+    padding-top: 0.5rem;
   }
 }
 

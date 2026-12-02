@@ -60,6 +60,16 @@ const DEMO_TRACK: Track = {
   backdropUrl: "/demo-cover.svg",
 };
 
+// /?demo&plain plays a track that only has plain (unsynced) lyrics on LRCLIB.
+const PLAIN_DEMO_TRACK: Track = {
+  ...DEMO_TRACK,
+  id: "demo-plain",
+  name: "Cupido - Kruzo Remix",
+  artist: "KRUZO",
+  album: "Cupido (Kruzo Remix)",
+  durationMs: 168_000,
+};
+
 // The parts of Spotify's currently-playing response that are used here.
 type NowPlayingResponse = {
   currently_playing_type: string;
@@ -267,7 +277,8 @@ function Player({
 
   useEffect(() => {
     if (demoStartMs !== null) {
-      setPlayback({ track: DEMO_TRACK, isPodcast: false, isPlaying: true, progressMs: demoStartMs, at: performance.now() });
+      const track = new URLSearchParams(window.location.search).has("plain") ? PLAIN_DEMO_TRACK : DEMO_TRACK;
+      setPlayback({ track, isPodcast: false, isPlaying: true, progressMs: demoStartMs, at: performance.now() });
       return;
     }
 
@@ -354,7 +365,7 @@ function Player({
   }, [track]);
 
   return (
-    <main className="screen player">
+    <main className={lyrics?.kind === "plain" ? "screen player scrolls" : "screen player"}>
       <Backdrop imageUrl={track?.backdropUrl} />
       <aside className="now-playing">
         {track ? (
